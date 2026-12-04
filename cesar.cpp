@@ -13,10 +13,22 @@ unsigned int cesar::modulo(const int n, const int m) const{
     return (((n)%m)+m)%m;
 }
 
+void cesar::write_message(const std::string& target_file_path) const {
+    std::ofstream target_file(target_file_path);
+    for (char c : initial_message){
+        target_file << c;
+        std::cout << "aaa";
+    }
+    target_file.close();
+}
+
 
 void cesar::code(const std::string& source_file_path, const std::string& target_file_path, const int key) const {
     // opening the clair file.
-    std::ifstream source_file (source_file_path);
+    if (!encode_key || encode_key >=27) {
+        throw std::runtime_error("Error encoding key is 0 ! ");
+    }
+    std::ifstream source_file(source_file_path);
     if (!source_file) {
         throw std::runtime_error("Error while opening original file during encoding.");
     }
@@ -41,9 +53,17 @@ void cesar::code(const std::string& source_file_path, const std::string& target_
     target_file.close();
 }
 void cesar::encode(const std::string& source_file_path,const std::string& target_file_path) const {
+    if (!does_file_exist(source_file_path)) {
+
+        write_message(source_file_path);
+    }
     code(source_file_path,target_file_path, encode_key);
 }
 
 void cesar::decode(const std::string& source_file_path, const std::string& target_file_path) const{
     code(source_file_path,target_file_path, -encode_key);
+}
+bool cesar::does_file_exist(const std::string& file_path) const{
+    std::ifstream source_file(file_path);
+    return source_file.good();
 }

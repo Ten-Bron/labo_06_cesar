@@ -18,7 +18,6 @@ int main() {
         print_file_contents(dechiffre_file);
 
     }
-    // 
     catch (const std::runtime_error& e) {
         std::cerr << "ERROR : "<< e.what() << std::endl;
     }
