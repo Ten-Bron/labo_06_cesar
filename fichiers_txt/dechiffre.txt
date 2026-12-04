@@ -1,4 +1,4 @@
 Bonjour, le monde !
-Le chat dort.
+Le CHAT dort.
 
 XYZ xyz 123.
