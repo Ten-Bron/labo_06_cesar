@@ -7,7 +7,6 @@
 #include <string>
 
 
-void print_file_contents(const std::string& file_path);
 
 
 #endif //INC_06_CESAR_AFFICHAGE_H
