@@ -27,7 +27,7 @@ void cesar::message_reset(const std::string& target_file_path) const {
     write_message(target_file_path, initial_message);
 }
 
-void cesar::code(const std::string& source_file_path, const std::string& target_file_path, const int key) const {
+bool cesar::code(const std::string& source_file_path, const std::string& target_file_path, const int key) const {
     // opening the clair file.
     if (!encode_key || encode_key >=26) {
         throw std::invalid_argument("Aucun fichier de sortie produit.");
@@ -57,6 +57,7 @@ void cesar::code(const std::string& source_file_path, const std::string& target_
     // clean closure.
     source_file.close();
     target_file.close();
+    return true;
 }
 void cesar::encode(const std::string& source_file_name,const std::string& target_file_name) const {
     // this mesthod encodes the uncoded message into a coded version of the encoded message
@@ -66,7 +67,9 @@ void cesar::encode(const std::string& source_file_name,const std::string& target
     if (!does_file_exist(source_file_path)) {
         write_message(source_file_path, initial_message);
     }
-    code(source_file_path,target_file_path, encode_key);
+    if (code(source_file_path,target_file_path, encode_key)) {
+        print_status("chiffré", target_file_name);
+    }
 }
 
 void cesar::decode(const std::string& source_file_name,const std::string& target_file_name) const{
@@ -74,7 +77,9 @@ void cesar::decode(const std::string& source_file_name,const std::string& target
     std::string source_file_path = make_path(source_file_name);
     std::string target_file_path = make_path(target_file_name);
 
-    code(source_file_path,target_file_path, -encode_key);
+    if (code(source_file_path,target_file_path, -encode_key)) {
+        print_status( "déchiffré", target_file_name);
+    }
 }
 bool cesar::does_file_exist(const std::string& file_path) const{
     // return true if the file does exist, false otherwise.
@@ -100,4 +105,7 @@ void cesar::print_file_contents(const std::string& file_name) {
         std::cout << c;
     }
     std::cout << "\n--FIN DE : [" << file_name << "] ---" << std::endl;
+}
+void cesar::print_status(const std::string& message,const std::string& file) const {
+    std::cout << "Texte "<<message<< " dans "<<folder_path<< file << file_format  << std::endl;
 }

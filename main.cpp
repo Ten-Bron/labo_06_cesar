@@ -2,7 +2,6 @@
 #include <string>
 #include "cesar.h"
 #include <exception>
-#include "affichage.h"
 #include <string>
 int main() {
     const int key = 3;
@@ -16,9 +15,9 @@ int main() {
         message.encode(clair_file,chiffre_file);
         message.decode(chiffre_file,dechiffre_file);
 
-        message.print_file_contents(clair_file);
-        message.print_file_contents(chiffre_file);
-        message.print_file_contents(dechiffre_file);
+        //message.print_file_contents(clair_file);
+        //message.print_file_contents(chiffre_file);
+        //message.print_file_contents(dechiffre_file);
 
     }
     catch (const std::runtime_error& e) {
