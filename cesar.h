@@ -26,12 +26,12 @@ struct cesar {
     std::string make_path(const std::string& file_name)const;
     bool does_file_exist(const std::string& file_path) const;
     void write_message(const std::string& target_file_name, const std::string& message) const;
-    void message_reset(const std::string& target_file_name)const;
+    void reset(const std::string& target_file_name)const;
 
     bool code(const std::string& source_file_path, const std::string& target_file_path, const int) const;
     void encode(const std::string& source_file_name, const std::string& target_file_name) const;
     void decode(const std::string& source_file_name, const std::string& target_file_name) const;
-    void print_file_contents(const std::string& file_path);
+    void print_file_contents(const std::string& file_name);
     unsigned int modulo(const int n, const int m)const;
     void print_status(const std::string& message,const std::string& file) const;
 };
