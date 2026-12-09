@@ -4,8 +4,8 @@
 #include <string>
 #include <fstream>
 
-#ifndef INC_06_CESAR_CHIFFREMENT_H
-#define INC_06_CESAR_CHIFFREMENT_H
+#ifndef INC_06_CESAR_H
+#define INC_06_CESAR_H
 
 
 struct cesar {

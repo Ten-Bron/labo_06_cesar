@@ -11,9 +11,11 @@ int main() {
     const std::string dechiffre_file = "dechiffre";
     try {
         //message.write_message(clair_file, "THIS is a custom FILE, 123 XYZ ABC xyz abc !!");
-        //message.reset(clair_file);
+        //message.reset(clair_file); // init the clair file with the initial text.
         message.encode(clair_file,chiffre_file);
         message.decode(chiffre_file,dechiffre_file);
+
+        // This prints the files contents.
         message.print_file_contents(clair_file);
         message.print_file_contents(chiffre_file);
         message.print_file_contents(dechiffre_file);
